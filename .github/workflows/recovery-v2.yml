@@ -1,0 +1,26 @@
+name: Recovery V2 AST evidence
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: python3 tools/v2/collect.py "$RUNNER_TEMP/promer-v2"
+      - run: node tools/v2/ast.mjs "$RUNNER_TEMP/promer-v2" ast-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v2-ast-metadata
+          path: ast-report.json
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/promer-v2"
