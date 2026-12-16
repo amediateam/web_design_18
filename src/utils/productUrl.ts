@@ -1,0 +1,1 @@
+export function validateProductUrl(value:string):URL|null{try{const url=new URL(value.trim());return ['http:','https:'].includes(url.protocol)&&!url.username&&!url.password?url:null}catch{return null}}
