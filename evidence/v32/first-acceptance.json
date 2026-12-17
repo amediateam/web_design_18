@@ -1,0 +1,86 @@
+{
+  "testedCommit": "4e638c5fce0f41e98569541c89ead516f9b2220e",
+  "run": 50003066038,
+  "artifact": 17092078435,
+  "sha256": "9bc9777e1bea85a0d272cecb9fa05dfe04dd2c0b856b484c54f4fb16299f3322",
+  "tests": 46,
+  "staticGeneration": 26,
+  "baselineMean": 33.691471599002845,
+  "phaseMean": 28.058588170261125,
+  "repairMean": 33.691464725218204,
+  "phaseEligible": true,
+  "repairEligible": true,
+  "rows": [
+    {
+      "width": 320,
+      "base": 33.690311342592594,
+      "phase": 28.9304375
+    },
+    {
+      "width": 390,
+      "base": 37.682143399810066,
+      "phase": 24.390960113960112
+    },
+    {
+      "width": 768,
+      "base": 36.13586275077161,
+      "phase": 32.512190393518516
+    },
+    {
+      "width": 1024,
+      "base": 33.99374710648148,
+      "phase": 31.439270471643518
+    },
+    {
+      "width": 1440,
+      "base": 34.03680272633745,
+      "phase": 26.886082047325104
+    },
+    {
+      "width": 360,
+      "base": 27.373276748971193,
+      "phase": 24.83367695473251,
+      "holdout": true
+    },
+    {
+      "width": 1280,
+      "base": 32.92815711805556,
+      "phase": 27.417499710648148,
+      "holdout": true
+    }
+  ],
+  "overflow": {
+    "width": 390,
+    "before": 393,
+    "after": 390,
+    "offendingClasses": [
+      "mock-art art-1",
+      "mock-art art-3"
+    ],
+    "widthPx": 176,
+    "root": "aspect ratio and minimum height cause intrinsic width to exceed grid content box"
+  },
+  "assets": {
+    "domOccurrencesPerWidth": 205,
+    "uniqueFullUrlPerWidth": 126,
+    "fullUrlUnion": 149,
+    "responseRecords": 479,
+    "responseUrlHashes": 85,
+    "responsePathHashes": 51,
+    "bodyDigests": 0
+  },
+  "motion": {
+    "tracks": 36,
+    "samples": 288,
+    "perspective": 2050,
+    "radius": 620,
+    "theta": [
+      115,
+      -115
+    ],
+    "maxCoefficientError": 4.935836809272232e-7,
+    "maxTranslationPxError": 0.0004927219237060854,
+    "maxOpacityError": 4.408602151118046e-7,
+    "maxGeometryPxError": 0.00011916247012777603
+  }
+}

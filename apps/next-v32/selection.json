@@ -1,0 +1,8 @@
+{
+  "defaultProfile": "phase",
+  "status": "ACCEPTED_PAIRED_VIEWPORT_CANDIDATE",
+  "testedCommit": "4e638c5fce0f41e98569541c89ead516f9b2220e",
+  "run": 50003066038,
+  "artifact": 17092078435,
+  "acceptance": "7/7 MAE improvements, 7/7 no overflow, 46/46 browser tests; historical baseline remains explicit ?recovery=baseline. Not original source or motion parity."
+}

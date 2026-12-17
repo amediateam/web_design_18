@@ -23,6 +23,13 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
+          run-id: 50003066038
+          name: v32-metadata
+          path: ${{ runner.temp }}/v32-first
+      - run: node tools/v32/orbit-oracle.mjs "$RUNNER_TEMP/v32-first/v32-report.json" "$RUNNER_TEMP/orbit.json"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
           run-id: 50001797534
           name: v31-lock
           path: apps/next-v32/.work
@@ -53,4 +60,6 @@ jobs:
         if: always()
         with:
           name: v32-metadata
-          path: ${{ runner.temp }}/v32-report.json
+          path: |
+            ${{ runner.temp }}/v32-report.json
+            ${{ runner.temp }}/orbit.json

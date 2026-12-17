@@ -21,4 +21,7 @@ for(const [mode,rows] of [['mobile',model.mobile],['desktop',model.desktop]]){
  s+='\n@media(prefers-reduced-motion:reduce) and ('+(mode==='mobile'?'max-width:520px':'min-width:521px')+'){'+q+'}';
 }
 writeFileSync(join(dest,'app','v32.css'),s);
-console.log('Generated V3.2 laboratory; default baseline unchanged');
+const selection=JSON.parse(readFileSync(join(root,'selection.json'),'utf8')).defaultProfile;
+if(!['baseline','phase'].includes(selection))throw Error('Unexpected selected profile');
+if(selection!=='baseline')patch('app/layout.tsx',s=>s.replace('data-recovery-profile="baseline"','data-recovery-profile="'+selection+'"').replace('defaultProfile="baseline"','defaultProfile="'+selection+'"'));
+console.log('Generated V3.2 laboratory; selected',selection);

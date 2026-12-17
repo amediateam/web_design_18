@@ -15,7 +15,7 @@ async function capture(width,production,profile){
   await page.route('**/*',async r=>{const q=r.request(),u=new URL(q.url());if(stopped||u.origin!=='https://promer.ai'||q.method()!=='GET'||!['document','script','stylesheet','image','font','media'].includes(q.resourceType())){blocked++;await r.abort();return}await r.continue()});
   page.on('response',r=>{if([403,429].includes(r.status()))stopped=true;const type=r.request().resourceType();if(!['image','font','media'].includes(type)||r.status()!==200)return;
    const u=new URL(r.url()),len=Number(r.headers()['content-length']??0),entry={pathHash:hash(u.origin+u.pathname),urlHash:hash(u.href),type,mime:(r.headers()['content-type']??'').split(';')[0],bytes:null,sha256:null};assets.push(entry);
-   if(!stopped&&tasks.length<100&&len>0&&len<=2*1024*1024)tasks.push(r.body().then(b=>{if(b.length<=2*1024*1024){entry.bytes=b.length;entry.sha256=hash(b)}}).catch(()=>{}));
+   if(!stopped&&type!=='media'&&tasks.length<100&&(len===0||len<=2*1024*1024))tasks.push((async()=>{await r.finished();if(stopped)return;const sizes=await r.request().sizes();if(sizes.responseBodySize<=0||sizes.responseBodySize>2*1024*1024)return;const b=await r.body();if(b.length<=2*1024*1024){entry.bytes=b.length;entry.sha256=hash(b)}})().catch(()=>{}));
   });
  }
  page.on('pageerror',()=>errors++);
