@@ -1,0 +1,63 @@
+{
+  "parent": "a5521c8ad8c6a82e02fb2df4286312d6b3de24e0",
+  "artifacts": [
+    {
+      "run": 49828023129,
+      "id": 17015885061,
+      "name": "public-metadata-audit",
+      "sha256": "a82d3a29d36d9f0b4467328f4110ec814284a727d61dad8c57b4025a524511c5"
+    },
+    {
+      "run": 49829507742,
+      "id": 17014988655,
+      "name": "public-metadata-audit",
+      "sha256": "0e2ef77022d3a02d5400bb470a35e0c85eebf5d452ffa75eec69a878d47fc5a0"
+    },
+    {
+      "run": 49829507798,
+      "id": 17014257668,
+      "name": "v2-ast-metadata",
+      "sha256": "f9db20ae62b4372a8771cbda50126fae1db1bfa540081b508d565b3d49702dc2"
+    }
+  ],
+  "historical": {
+    "files": 31,
+    "originalFiles": 25,
+    "tests": 7,
+    "routes": 24,
+    "js": 29,
+    "css": 3,
+    "edges": 525,
+    "pageAssetEdges": 469
+  },
+  "ast": {
+    "parsed": 30,
+    "parseErrors": 0,
+    "moduleRegistrations": 677,
+    "uniqueModuleIds": 407,
+    "factories": 625,
+    "extraIdsInFactories": 52,
+    "idsInMultipleChunks": 79,
+    "operationCandidates": 1205,
+    "resolvedCandidates": 1203,
+    "flightPages": 24,
+    "flightPushes": 1668,
+    "jsxCandidates": 133,
+    "jsxFactories": 18,
+    "fetchCandidates": 11
+  },
+  "operations": {
+    "i": 625,
+    "r": 579,
+    "A": 1
+  },
+  "unresolved": [
+    "400744",
+    "304127"
+  ],
+  "addedAssets": [
+    "0tzc8vx5h3xhv.js",
+    "0xn_k7zeq0aco.css"
+  ],
+  "stableHistoricalAssets": 32
+}

@@ -1,0 +1,9 @@
+# V2.1 — actual registry evidence and separate Next App Router preview
+
+Three original ZIPs downloaded and SHA-256 matched GitHub metadata: see evidence/v21/baseline.json. Both V2 workflows completed success. Historical 29 JS + 3 CSS match in all three captures; all 24 HTML SHA values differ. AST observed 30 JS and 4 CSS, 625 factory instances, 677 ID registrations (52 extra IDs in multi-ID factories), 407 unique IDs, 79 IDs in more than one chunk, 1205 operation candidates (625 i, 579 r, 1 A), 1203 target matches, missing targets 400744 and 304127. 18 factories have recognized JSX calls, 133 total JSX candidates. 11 fetch candidates, no API contracts recovered. 24 pages have 1668 Flight push markers, zero __NEXT_DATA__ scripts. Strong App Router/RSC evidence, not server source recovery. Literal dynamic import count is zero; one A operation candidate, semantics unknown. Registry runtime method semantics and exact deployed dependency versions HOLD.
+
+Historical graph distinguishes direct page-to-asset membership from render ownership. V2.1 static Flight import rows only, no source/serialized props/export literals emitted; unsupported binary/length-prefixed framing remains HOLD. New collection remains same-origin, bounded, halts on 403/429. No production code execution, API calls, public deployment or secrets.
+
+Next preview in apps/next-preview is an independent inferred App Router scaffold, not recovered source. Uses catch-all route and static params from verified public inventory. Existing Vite app and 31 historical files unchanged. Selected Next/React version ranges are reconstruction choices; CI logs actual installed versions and emits lockfile. No claim of original dependency versions. Browser checks exercise preview only, not production parity. See CI status before closing any gate.
+
+Local start: cd apps/next-preview; npm install; npm run dev. Root Vite commands unchanged.

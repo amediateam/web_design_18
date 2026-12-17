@@ -1,0 +1,71 @@
+name: Recovery V2.1 evidence and preview
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test && node --test tools/v21/graph.test.mjs
+      - run: npm run build
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49828023129
+          name: public-metadata-audit
+          path: ${{ runner.temp }}/v1
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49829507742
+          name: public-metadata-audit
+          path: ${{ runner.temp }}/v2repeat
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49829507798
+          name: v2-ast-metadata
+          path: ${{ runner.temp }}/v2ast
+      - run: node tools/v21/verify.mjs "$RUNNER_TEMP/v1/audit.json" "$RUNNER_TEMP/v2repeat/audit.json" "$RUNNER_TEMP/v2ast/ast-report.json"
+      - run: node tools/v21/graph.mjs "$RUNNER_TEMP/v2ast/ast-report.json" graph-report.json
+      - run: python3 tools/v21/collect.py "$RUNNER_TEMP/promer-v21"
+      - run: node tools/v21/flight.mjs "$RUNNER_TEMP/promer-v21" flight-report.json "$RUNNER_TEMP/v2ast/ast-report.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v21-metadata
+          path: |
+            graph-report.json
+            flight-report.json
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/promer-v21"
+  next-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/next-preview
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm ls next react react-dom --depth=0
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v21-preview-lock
+          path: apps/next-preview/package-lock.json
