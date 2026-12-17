@@ -1,0 +1,14 @@
+/* Independent optical candidates. Baseline is unaffected. No production CSS or imagery copied. */
+html[data-recovery-profile="type"],html[data-recovery-profile="geometry"]{font-family:"Inter Variable",Arial,sans-serif;color:#000;--ink:#000;line-height:24px}
+:is(html[data-recovery-profile="type"],html[data-recovery-profile="geometry"]) .hero h1{font-weight:800;font-size:39.36px;line-height:45.9213px;letter-spacing:-.045em;color:#000}
+@media(min-width:521px){:is(html[data-recovery-profile="type"],html[data-recovery-profile="geometry"]) .hero h1{font-size:64px;line-height:64px}}
+@media(min-width:1024px){:is(html[data-recovery-profile="type"],html[data-recovery-profile="geometry"]) .hero h1{font-size:90px;line-height:90px}}
+html[data-recovery-profile="geometry"] .site-header{height:80px;max-width:none;padding-inline:clamp(16px,4vw,64px)}
+html[data-recovery-profile="geometry"] .hero{padding-inline:16px;padding-top:8px}
+html[data-recovery-profile="geometry"] .hero .eyebrow{margin:0 0 8px;line-height:18px}
+html[data-recovery-profile="geometry"] .hero h1{width:100%;max-width:288px}
+html[data-recovery-profile="geometry"] .notice{line-height:24px;padding-block:4px}
+@media(min-width:521px){html[data-recovery-profile="geometry"] .hero{padding-top:54px}html[data-recovery-profile="geometry"] .hero h1{max-width:620.11px}}
+@media(min-width:1024px){html[data-recovery-profile="geometry"] .hero h1{max-width:871.58px}}
+/* Keep expanded mobile navigation in normal flow, without clipping. */
+@media(max-width:900px){html[data-recovery-profile="geometry"] .site-header:has(.navigation.open){height:auto;min-height:80px}}

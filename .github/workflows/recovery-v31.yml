@@ -1,0 +1,60 @@
+name: Recovery V3.1 paired optical laboratory
+on:
+  push:
+    paths:
+      - 'apps/next-v31/**'
+      - 'tools/v31/**'
+      - 'docs/RECOVERY_V31.md'
+      - '.github/workflows/recovery-v31.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/v31/prepare.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49946172784
+          name: v21-preview-lock
+          path: apps/next-v31/.work
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49959403275
+          name: v3-runtime-css
+          path: ${{ runner.temp }}/v31-gate
+      - run: cmp apps/next-v31/.work/config/routes.json src/config/routes.json
+      - working-directory: apps/next-v31/.work
+        run: npm ci --no-audit --no-fund && npm install --save-exact --no-audit --no-fund @fontsource-variable/inter@5.2.8
+      - working-directory: apps/next-v31/.work
+        run: npm run build
+      - working-directory: apps/next-v31/.work
+        run: npx playwright install --with-deps chromium
+      - working-directory: apps/next-v31/.work
+        run: npm test
+      - working-directory: apps/next-v31/.work
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3101 > "$RUNNER_TEMP/v31.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:3101/ >/dev/null; then break; fi; sleep 1; done
+          node tools/compare-v31.mjs "$RUNNER_TEMP/v31-gate/runtime-css.json" "$RUNNER_TEMP/v31-comparison.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v31-comparison
+          path: ${{ runner.temp }}/v31-comparison.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v31-lock
+          path: apps/next-v31/.work/package-lock.json

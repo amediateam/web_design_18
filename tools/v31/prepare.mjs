@@ -1,0 +1,18 @@
+import {cpSync,existsSync,mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+const root=resolve('apps/next-v31'),dest=join(root,'.work');
+if(existsSync(dest))throw Error('Generated workspace already exists; remove apps/next-v31/.work explicitly before preparing again.');
+mkdirSync(dest,{recursive:true});
+cpSync('apps/next-v3',dest,{recursive:true,filter:p=>!/(?:^|\/)(?:node_modules|\.next|test-results|playwright-report)(?:\/|$)/.test(p)});
+const profile=JSON.parse(readFileSync(join(root,'selection.json'),'utf8')).defaultProfile;
+if(!['baseline','type','geometry'].includes(profile))throw Error('Invalid profile');
+cpSync(join(root,'profiles.css'),join(dest,'app','profiles.css'));
+cpSync(join(root,'ProfileGate.tsx'),join(dest,'components','ProfileGate.tsx'));
+cpSync('tools/v31/profiles.spec.ts',join(dest,'tests','profiles.spec.ts'));
+cpSync('tools/v31/compare.mjs',join(dest,'tools','compare-v31.mjs'));
+const p=join(dest,'app','layout.tsx');let s=readFileSync(p,'utf8');
+s=s.replace("import './style.css';","import '@fontsource-variable/inter';\nimport './style.css';\nimport './profiles.css';\nimport ProfileGate from '../components/ProfileGate';");
+s=s.replace('<html lang="en"><body>','<html lang="en" data-recovery-profile="'+profile+'"><body><ProfileGate defaultProfile="'+profile+'"/>');
+if(!s.includes('ProfileGate defaultProfile'))throw Error('layout patch mismatch');
+writeFileSync(p,s);
+console.log('Prepared independent workspace',dest,'default',profile);

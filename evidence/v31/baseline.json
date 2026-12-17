@@ -1,0 +1,55 @@
+{
+  "commit": "ad0d242dd2146af0ace08cccbacab14bebfd1bd5",
+  "run": 49959403275,
+  "files": 77,
+  "historicalFiles": 52,
+  "browserTests": 32,
+  "staticGeneration": 26,
+  "registryIds": 407,
+  "stableAssets": 34,
+  "cssRules": 3710,
+  "cssDeclarations": 6004,
+  "customProperties": 791,
+  "keyframes": 57,
+  "images": 205,
+  "animations": 12,
+  "meanMAE": 34.62090469607339,
+  "weightedMAE": 34.63059892170652,
+  "rows": [
+    {
+      "width": 320,
+      "mae": 33.69004861111111,
+      "h1": 39.36,
+      "lineHeight": 45.9213,
+      "header": 80
+    },
+    {
+      "width": 768,
+      "mae": 36.13586275077161,
+      "h1": 64,
+      "lineHeight": 64,
+      "header": 80
+    },
+    {
+      "width": 1440,
+      "mae": 34.03680272633745,
+      "h1": 90,
+      "lineHeight": 90,
+      "header": 80
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17072103587,
+      "sha256": "e72faa5f711160d674271bda3f0cc5d37d5c3db4e0fdaed141383c3650be467d"
+    },
+    {
+      "id": 17073577644,
+      "sha256": "aae08b66a06b9a72b8ba154f24afd41cefd5c0a79a089b5c85a913a6d7498778"
+    },
+    {
+      "id": 17072609868,
+      "sha256": "695c74e9e37d6422a86c35691205e4f786fd05151f768393161ded0f55625017"
+    }
+  ]
+}
