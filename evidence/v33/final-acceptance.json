@@ -1,0 +1,303 @@
+{
+  "status": "HOLD_NATIVE_RETAIN_PHASE",
+  "testedCommit": "f09157acb76e9ed60c7e35c0761e48c698570dda",
+  "run": 50007927023,
+  "job": 154149943618,
+  "artifact": {
+    "id": 17093758335,
+    "sha256": "feb875b8b65b7021ffaf1c7b2520bca01e6e3f3be23a604da645812fb7d28513"
+  },
+  "historical": {
+    "files": 107,
+    "browserTests": 48,
+    "staticGeneration": 26,
+    "visualImprovements": 7,
+    "analyticSamples": 288,
+    "uniqueAssetDigests": 85,
+    "acceptedPhaseMean": 28.058550637192344
+  },
+  "browserTests": 52,
+  "staticGeneration": 26,
+  "acceptance": {
+    "complete": true,
+    "eligible": false,
+    "frames": 27,
+    "improved": 19,
+    "regressed": 8,
+    "equal": 0,
+    "phaseMean": 37.93808941237457,
+    "nativeMean": 37.837079374862086,
+    "comparedPixelsPerProfile": 70516800,
+    "repeatExact": 16,
+    "geometryComplete": false,
+    "geometryThresholdPx": 0.01,
+    "nativeGeometryMax": 0.027900705817160087,
+    "nativeOpacityMax": 5.053763441065229e-7
+  },
+  "static": {
+    "frames": 11,
+    "improved": 11,
+    "phaseMean": 27.496261029731855,
+    "nativeMean": 27.265309268959577,
+    "originalSevenPhaseMean": 28.058588170261128,
+    "originalSevenNativeMean": 27.838674333254193,
+    "rows": [
+      {
+        "width": 320,
+        "dpr": 1,
+        "phaseMAE": 28.9304375,
+        "nativeMAE": 28.722980324074076
+      },
+      {
+        "width": 360,
+        "dpr": 1,
+        "phaseMAE": 24.83367695473251,
+        "nativeMAE": 24.545114197530864
+      },
+      {
+        "width": 390,
+        "dpr": 1,
+        "phaseMAE": 24.390960113960112,
+        "nativeMAE": 24.090264957264957
+      },
+      {
+        "width": 768,
+        "dpr": 1,
+        "phaseMAE": 32.512190393518516,
+        "nativeMAE": 32.35905864197531
+      },
+      {
+        "width": 1024,
+        "dpr": 1,
+        "phaseMAE": 31.439270471643518,
+        "nativeMAE": 31.266707175925927
+      },
+      {
+        "width": 1280,
+        "dpr": 1,
+        "phaseMAE": 27.417499710648148,
+        "nativeMAE": 27.196503472222222
+      },
+      {
+        "width": 1440,
+        "dpr": 1,
+        "phaseMAE": 26.886082047325104,
+        "nativeMAE": 26.69009156378601
+      },
+      {
+        "width": 414,
+        "dpr": 1,
+        "phaseMAE": 25.147411880479513,
+        "nativeMAE": 24.852427983539094
+      },
+      {
+        "width": 1180,
+        "dpr": 1,
+        "phaseMAE": 28.551135593220337,
+        "nativeMAE": 28.344241682360327
+      },
+      {
+        "width": 360,
+        "dpr": 2,
+        "phaseMAE": 24.766445216049384,
+        "nativeMAE": 24.48410416666667
+      },
+      {
+        "width": 1280,
+        "dpr": 3,
+        "phaseMAE": 27.58376144547325,
+        "nativeMAE": 27.366907793209876
+      }
+    ]
+  },
+  "temporal": {
+    "frames": 16,
+    "improved": 8,
+    "regressed": 8,
+    "phaseMean": 45.116846425441445,
+    "nativeMean": 45.10517132267007,
+    "fractions": [
+      0.137,
+      0.371,
+      0.613,
+      0.947
+    ],
+    "rows": [
+      {
+        "width": 414,
+        "dpr": 1,
+        "phaseMAE": 49.094829575952765,
+        "nativeMAE": 48.927738862050454,
+        "nativeMaxGeometry": 0.01916068419052408
+      },
+      {
+        "width": 1180,
+        "dpr": 1,
+        "phaseMAE": 41.57650894538607,
+        "nativeMAE": 41.75794515065913,
+        "nativeMaxGeometry": 0.027900705817160087
+      },
+      {
+        "width": 360,
+        "dpr": 2,
+        "phaseMAE": 48.1408130787037,
+        "nativeMAE": 47.904076967592594,
+        "nativeMaxGeometry": 0.01916068419052408
+      },
+      {
+        "width": 1280,
+        "dpr": 3,
+        "phaseMAE": 41.65523410172325,
+        "nativeMAE": 41.83092431037809,
+        "nativeMaxGeometry": 0.027900705817160087
+      }
+    ]
+  },
+  "geometry": {
+    "trackSamples": 192,
+    "matchingSerializedMatrixStrings": 192,
+    "matchingComputedOpacity": 192,
+    "phaseMaxAnalyticError": 16.487095857880718,
+    "nativeMaxAnalyticError": 0.027900705817160087,
+    "relativeProductionNativeMax": {
+      "x": 0.0279,
+      "y": 0.0001,
+      "w": 0.0038,
+      "h": 0.0001,
+      "opacity": 0
+    },
+    "framesWithinThreshold": 0,
+    "notes": "Matching serialized CSS matrices does not establish matching rasterization. Horizontal discrepancy observed; root cause not proven."
+  },
+  "assets": {
+    "historicalUniqueContentDigests": 85,
+    "historicalHashedResponses": 492,
+    "observedResponses": 1048,
+    "imageResponses": 988,
+    "fontResponses": 60,
+    "uniqueFullUrlHashes": 128,
+    "domImagesPerProductionCase": 205,
+    "newContentDigestsNotCollected": true
+  },
+  "inlineStack": {
+    "historicalFit": {
+      "calibrationWidths": [
+        320,
+        768,
+        1440
+      ],
+      "historicalEvaluationWidths": [
+        320,
+        360,
+        390,
+        768,
+        1024,
+        1280,
+        1440
+      ],
+      "maxErrorPx": 0.01929413815461345,
+      "coefficients": [
+        [
+          [
+            0.69854878,
+            -1.85396406
+          ],
+          [
+            0.60944246,
+            -1.62033131
+          ]
+        ],
+        [
+          [
+            0.82058276,
+            -2.17356096
+          ],
+          [
+            1.05107055,
+            -2.7987672
+          ]
+        ],
+        [
+          [
+            1.00244387,
+            -2.66038241
+          ],
+          [
+            1.21516339,
+            -3.23873074
+          ]
+        ],
+        [
+          [
+            0.66990005,
+            -1.79192445
+          ],
+          [
+            0.66990008,
+            -1.79196006
+          ]
+        ]
+      ]
+    },
+    "newMeasuredWidths": [
+      414,
+      1180
+    ],
+    "holdoutDimensions": [
+      [
+        414,
+        [
+          [
+            31.668,
+            27.6317
+          ],
+          [
+            37.2058,
+            47.6471
+          ],
+          [
+            45.4577,
+            55.0918
+          ],
+          [
+            30.3666,
+            30.3666
+          ]
+        ]
+      ],
+      [
+        1180,
+        [
+          [
+            61.0138,
+            53.2325
+          ],
+          [
+            71.6809,
+            91.796
+          ],
+          [
+            87.5588,
+            106.1255
+          ],
+          [
+            58.5034,
+            58.5034
+          ]
+        ]
+      ]
+    ],
+    "holdoutFontSizeNotCaptured": true
+  },
+  "noOverflow": true,
+  "noPageErrors": true,
+  "stoppedOnRestriction": false,
+  "selection": "phase",
+  "limitations": [
+    "New responsive holdouts and phases are independent of this candidate calibration; no post-result tuning performed.",
+    "Native improves all reduced-motion static captures but regresses all eight tested desktop active frames.",
+    "Strict geometry tolerance .01 CSS px not met; no gate relaxed.",
+    "Historical 7-width accepted MAE is not comparable to mixed 27-frame DPR/temporal mean.",
+    "Original assets remain placeholders; full source, API and visual parity remain HOLD."
+  ]
+}
