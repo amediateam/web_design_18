@@ -2,8 +2,9 @@ import {chromium} from '@playwright/test';
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
 const gate=JSON.parse(readFileSync(process.argv[2],'utf8'));
-const profiles=['baseline','type','geometry'];
-const report={status:'HOLD',comparisons:[],stoppedOnRestriction:gate.stoppedOnRestriction===true,limitations:['Restricted same-origin assets only; no external origins or API access.','No production imagery, source, text content, full URLs or screenshots published.','Image counts are DOM occurrences, not distinct files.','Reduced-motion snapshots only; motion metadata is not recovered animation logic.','All comparisons share one production frame per viewport; no holdout tuning.']};
+const profiles=['baseline','structure'];
+const widths=[320,390,768,1024,1440];
+const report={status:'HOLD',comparisons:[],stoppedOnRestriction:gate.stoppedOnRestriction===true,limitations:['Restricted same-origin assets only; no external origins or API access.','No production imagery, source, text content, full URLs or screenshots published.','Image counts are DOM occurrences, not distinct files.','Reduced-motion snapshots only; motion metadata is not recovered animation logic.','All comparisons share one production frame per viewport; 390 and 1024 are newly measured widths; original three widths are calibration/regression only.']};
 const browser=await chromium.launch({headless:true});
 let stopped=report.stoppedOnRestriction;
 const hash=s=>createHash('sha256').update(s).digest('hex');
@@ -41,7 +42,7 @@ async function diff(a,b){
 const safe=({png,...r})=>r;
 const average=xs=>xs.reduce((s,x)=>s+x,0)/xs.length;
 try{
- for(const width of [320,768,1440]){
+ for(const width of widths){
   if(stopped)break;
   const a=await snapshot('https://promer.ai/',width,true);const row={width,height:900,production:safe(a),profiles:{}};
   if(stopped){report.comparisons.push(row);break}
@@ -50,7 +51,7 @@ try{
  }
  report.acceptance={};
  for(const profile of profiles.slice(1)){
-  const valid=report.comparisons.length===3&&report.comparisons.every(r=>r.production.status===200&&r.production.errors===0&&r.profiles.baseline?.pixel&&r.profiles[profile]?.pixel&&r.profiles[profile].status===200&&r.profiles[profile].errors===0&&r.profiles[profile].metrics.scrollWidth<=r.width);
+  const valid=report.comparisons.length===widths.length&&report.comparisons.every(r=>r.production.status===200&&r.production.errors===0&&r.profiles.baseline?.pixel&&r.profiles[profile]?.pixel&&r.profiles[profile].status===200&&r.profiles[profile].errors===0&&r.profiles[profile].metrics.scrollWidth<=r.width);
   const rows=valid?report.comparisons.map(r=>({width:r.width,baseline:r.profiles.baseline.pixel.mae,candidate:r.profiles[profile].pixel.mae,delta:r.profiles[profile].pixel.mae-r.profiles.baseline.pixel.mae})):[];
   const mean=valid?average(rows.map(r=>r.candidate)):null;
   report.acceptance[profile]={valid,rows,mean,baselineMean:valid?average(rows.map(r=>r.baseline)):null,eligible:valid&&!stopped&&rows.every(r=>r.delta<=0)&&mean<average(rows.map(r=>r.baseline))};

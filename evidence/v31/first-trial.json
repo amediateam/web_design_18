@@ -1,0 +1,50 @@
+{
+  "run": 50001023008,
+  "artifact": 17091680863,
+  "sha256": "2daff8ef1af259ea36c616fc4e5501fbecd4dcb224a9906a28da8c0f63d2e3a7",
+  "tests": 38,
+  "staticGeneration": 26,
+  "baselineMean": 34.62099227323389,
+  "profiles": {
+    "type": {
+      "mean": 38.03267973036694,
+      "accepted": false,
+      "mae": [
+        39.69778240740741,
+        39.435804880401236,
+        34.96445190329218
+      ]
+    },
+    "geometry": {
+      "mean": 37.54052640603567,
+      "accepted": false,
+      "mae": [
+        39.700349537037035,
+        38.46376157407408,
+        34.45746810699588
+      ]
+    }
+  },
+  "imageOccurrences": 205,
+  "uniquePathHashes": 69,
+  "inlineHeadingImages": 4,
+  "loaded": [
+    37,
+    49,
+    80
+  ],
+  "animations": {
+    "tracks": 12,
+    "durations": [
+      30000,
+      18000,
+      18000
+    ],
+    "steps": [
+      2500,
+      1500,
+      1500
+    ]
+  },
+  "forms": 2
+}

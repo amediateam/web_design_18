@@ -5,14 +5,25 @@ if(existsSync(dest))throw Error('Generated workspace already exists; remove apps
 mkdirSync(dest,{recursive:true});
 cpSync('apps/next-v3',dest,{recursive:true,filter:p=>!/(?:^|\/)(?:node_modules|\.next|test-results|playwright-report)(?:\/|$)/.test(p)});
 const profile=JSON.parse(readFileSync(join(root,'selection.json'),'utf8')).defaultProfile;
-if(!['baseline','type','geometry'].includes(profile))throw Error('Invalid profile');
+if(!['baseline','type','geometry','structure'].includes(profile))throw Error('Invalid profile');
 cpSync(join(root,'profiles.css'),join(dest,'app','profiles.css'));
+cpSync(join(root,'structure.css'),join(dest,'app','structure.css'));
+cpSync(join(root,'HeroStructure.tsx'),join(dest,'components','landing','HeroStructure.tsx'));
 cpSync(join(root,'ProfileGate.tsx'),join(dest,'components','ProfileGate.tsx'));
 cpSync('tools/v31/profiles.spec.ts',join(dest,'tests','profiles.spec.ts'));
 cpSync('tools/v31/compare.mjs',join(dest,'tools','compare-v31.mjs'));
 const p=join(dest,'app','layout.tsx');let s=readFileSync(p,'utf8');
-s=s.replace("import './style.css';","import '@fontsource-variable/inter';\nimport './style.css';\nimport './profiles.css';\nimport ProfileGate from '../components/ProfileGate';");
+s=s.replace("import './style.css';","import '@fontsource-variable/inter';\nimport './style.css';\nimport './profiles.css';\nimport './structure.css';\nimport ProfileGate from '../components/ProfileGate';");
 s=s.replace('<html lang="en"><body>','<html lang="en" data-recovery-profile="'+profile+'"><body><ProfileGate defaultProfile="'+profile+'"/>');
 if(!s.includes('ProfileGate defaultProfile'))throw Error('layout patch mismatch');
 writeFileSync(p,s);
 console.log('Prepared independent workspace',dest,'default',profile);
+
+const landing=join(dest,'components','landing','Landing.tsx');let l=readFileSync(landing,'utf8');
+l="import {InlineHeading,PhaseShowcase} from './HeroStructure';\n"+l;
+l=l.replace('<h1>Turn your product into creative that sells.</h1>','<h1><span className="v31-original-heading">Turn your product into creative that sells.</span><InlineHeading/></h1>').replace('<CreativeShowcase/>','<CreativeShowcase/><PhaseShowcase/>').replace('Go to product draft</a></section>','Go to product draft</a><div className="v31-final-form"><ProductDraft/></div></section>');
+if(!l.includes('<PhaseShowcase/>')||!l.includes('v31-final-form'))throw Error('landing patch mismatch');
+writeFileSync(landing,l);
+const draft=join(dest,'components','ProductDraft.tsx');let d=readFileSync(draft,'utf8');
+d=d.replace('import {useState}','import {useState,useId}').replace('function ProductDraft(){','function ProductDraft(){const id=useId();').replace('htmlFor="product-url"','htmlFor={id}').replace('id="product-url"','id={id}');
+if(!d.includes('htmlFor={id}'))throw Error('form id patch mismatch');writeFileSync(draft,d);
