@@ -1,0 +1,2 @@
+// Abstract original CSS shapes, no production photos or assets.
+export default function CreativeShowcase(){return <div className="showcase" aria-label="Illustrative creative format placeholders">{['Product image','Video concept','Social creative','Product story','Ad variation'].map((x,i)=><div className={'creative creative-'+i} key={x}><div className="art" aria-hidden="true"><span/><i/></div><span>{x}</span></div>)}</div>}

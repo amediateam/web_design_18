@@ -1,0 +1,98 @@
+[
+  {
+    "path": "/",
+    "label": "Home"
+  },
+  {
+    "path": "/pricing",
+    "label": "Pricing"
+  },
+  {
+    "path": "/about",
+    "label": "About"
+  },
+  {
+    "path": "/blog",
+    "label": "Blog"
+  },
+  {
+    "path": "/ad-clone",
+    "label": "Ad Clone"
+  },
+  {
+    "path": "/ad-concept",
+    "label": "Ad Concept"
+  },
+  {
+    "path": "/ad-prompt",
+    "label": "Ad Prompt"
+  },
+  {
+    "path": "/ad-animation",
+    "label": "Ad Animation"
+  },
+  {
+    "path": "/photoshoot",
+    "label": "Product Photoshoot"
+  },
+  {
+    "path": "/winning-ad-library",
+    "label": "Ad Library"
+  },
+  {
+    "path": "/tools/ai-ugc-video-generator",
+    "label": "UGC Video"
+  },
+  {
+    "path": "/tools/ai-product-video-generator",
+    "label": "Product Video"
+  },
+  {
+    "path": "/tools/prompt-to-video-ai-generator",
+    "label": "Prompt to Video"
+  },
+  {
+    "path": "/tools/ai-facebook-ad-generator",
+    "label": "Facebook Ads"
+  },
+  {
+    "path": "/tools/instagram-ad-generator",
+    "label": "Instagram Ads"
+  },
+  {
+    "path": "/tools/tiktok-ad-ai-generator",
+    "label": "TikTok Ads"
+  },
+  {
+    "path": "/tools/ai-ugc-tiktok-generator",
+    "label": "TikTok UGC"
+  },
+  {
+    "path": "/tools/ai-ad-generator-for-shopify",
+    "label": "Shopify Ads"
+  },
+  {
+    "path": "/tools/ai-social-media-ad-generator",
+    "label": "Social Media Ads"
+  },
+  {
+    "path": "/tools/ai-youtube-shorts-generator",
+    "label": "YouTube Shorts"
+  },
+  {
+    "path": "/tools/ai-product-image-generator",
+    "label": "Product Image"
+  },
+  {
+    "path": "/tools/product-image-to-video-ai",
+    "label": "Image to Video"
+  },
+  {
+    "path": "/tools/ai-product-ad-generator",
+    "label": "Product Ads"
+  },
+  {
+    "path": "/tools/product-link-to-video-ai",
+    "label": "Link to Video"
+  }
+]

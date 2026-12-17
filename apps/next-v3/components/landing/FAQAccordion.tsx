@@ -1,0 +1,5 @@
+'use client';
+// Inferred local state. No production account or generation operations.
+import {useState} from 'react';
+const items=[['What does this preview do?','It demonstrates a product-led advertising workflow locally.'],['Where do I start?','Enter a public product link to validate a draft.'],['Can I generate videos?','Generation is not connected in this reconstruction.'],['Does this connect to my store?','No. No store or account is connected.'],['How do I review an ad?','Check product details, messaging and the intended audience before publishing.']];
+export default function FAQAccordion(){const [open,setOpen]=useState<number|null>(null);return <section data-section="faq" className="section faq"><div><p className="eyebrow">FAQ</p><h2>Questions before you begin</h2></div><div>{items.map(([q,a],i)=><div className="faq-row" key={q}><h3><button aria-expanded={open===i} aria-controls={'answer-'+i} onClick={()=>setOpen(open===i?null:i)}>{q}<span aria-hidden="true">{open===i?'−':'+'}</span></button></h3>{open===i&&<p id={'answer-'+i}>{a}</p>}</div>)}</div></section>}

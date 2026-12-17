@@ -1,0 +1,5 @@
+import ProductDraft from '../ProductDraft';
+import CreativeShowcase from './CreativeShowcase';
+import FAQAccordion from './FAQAccordion';
+import {TrustMetrics,ProductIntelligence,CreativeGrid,LaunchAndGrow,Comparison,ExtensionSection,Testimonials} from './Sections';
+export default function Landing(){return <><section data-section="hero" className="hero section"><p className="eyebrow">AI advertising for online stores</p><h1>Turn your product into creative that sells.</h1><p className="lead">Explore an audience, an idea and a creative direction from a product link.</p><a className="action" href="#product">Start a local draft</a><CreativeShowcase/></section><section id="product" data-section="product" className="section product"><h2>Start with a product link</h2><ProductDraft/></section><TrustMetrics/><ProductIntelligence/><CreativeGrid/><LaunchAndGrow/><Comparison/><ExtensionSection/><Testimonials/><FAQAccordion/><section data-section="final" className="section final"><h2>Your next creative starts here</h2><p>Validate a product URL in the local preview.</p><a className="action" href="#product">Go to product draft</a></section></>}

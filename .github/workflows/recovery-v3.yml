@@ -1,0 +1,72 @@
+name: Recovery V3 runtime and landing
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  runtime-css:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test && node --test tools/v21/graph.test.mjs tools/v3/inspect.test.mjs
+      - run: npm run build
+      - run: python3 tools/v21/collect.py "$RUNNER_TEMP/promer-v3"
+      - run: node tools/v3/inspect.mjs "$RUNNER_TEMP/promer-v3" runtime-css.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3-runtime-css
+          path: runtime-css.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3-restriction-gate
+          path: runtime-css.json
+      - if: always()
+        run: rm -rf "$RUNNER_TEMP/promer-v3"
+  next-v3:
+    needs: runtime-css
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49946172784
+          name: v21-preview-lock
+          path: apps/next-v3
+      - uses: actions/download-artifact@v4
+        with:
+          name: v3-restriction-gate
+          path: ${{ runner.temp }}/gate
+      - run: cmp apps/next-v3/config/routes.json src/config/routes.json
+      - working-directory: apps/next-v3
+        run: npm ci --no-audit --no-fund
+      - working-directory: apps/next-v3
+        run: npm run build
+      - working-directory: apps/next-v3
+        run: npx playwright install --with-deps chromium
+      - working-directory: apps/next-v3
+        run: npm test
+      - working-directory: apps/next-v3
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3101 > "$RUNNER_TEMP/next-v3.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:3101/ >/dev/null; then break; fi; sleep 1; done
+          node tools/compare.mjs "$RUNNER_TEMP/gate/runtime-css.json" "$RUNNER_TEMP/comparison.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v3-browser-comparison
+          path: ${{ runner.temp }}/comparison.json
