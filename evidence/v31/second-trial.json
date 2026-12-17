@@ -1,0 +1,128 @@
+{
+  "status": "HOLD",
+  "decision": "REJECT_STRUCTURE_KEEP_BASELINE",
+  "testedCommit": "4d7404ad448b846b82e2cb9b97d39181c8e79d3d",
+  "run": 50001797534,
+  "job": 154129630725,
+  "artifact": {
+    "id": 17092201520,
+    "sha256": "7fb98aed80dd8adc5eb3c13d3046bdab90c0f6ec2a65791b78a3d74a6278071c"
+  },
+  "lockArtifact": {
+    "id": 17091023195,
+    "sha256": "535f8bd750f7ca3b98d735cb916056ff1e1bd4ef428b4b6c6ed598c96802dd3c"
+  },
+  "browserTests": 43,
+  "staticGeneration": 26,
+  "pairedRows": 5,
+  "baselineMean": 35.107720918902345,
+  "structureMean": 34.012821165593344,
+  "rows": [
+    {
+      "width": 320,
+      "baseline": 33.69004861111111,
+      "structure": 34.69768055555556,
+      "baselineScroll": 320,
+      "structureScroll": 320,
+      "productionH1": [
+        16,
+        144,
+        288,
+        137.72
+      ],
+      "structureH1": [
+        16,
+        136,
+        288,
+        137.77
+      ]
+    },
+    {
+      "width": 390,
+      "baseline": 37.682143399810066,
+      "structure": 35.772294396961065,
+      "baselineScroll": 393,
+      "structureScroll": 393,
+      "productionH1": [
+        16,
+        144,
+        358,
+        167.86
+      ],
+      "structureH1": [
+        51,
+        120,
+        288,
+        137.77
+      ]
+    },
+    {
+      "width": 768,
+      "baseline": 36.13586275077161,
+      "structure": 35.56398582175926,
+      "baselineScroll": 768,
+      "structureScroll": 768,
+      "productionH1": [
+        73.94,
+        192,
+        620.11,
+        137.38
+      ],
+      "structureH1": [
+        73.94,
+        192,
+        620.11,
+        129.88
+      ]
+    },
+    {
+      "width": 1024,
+      "baseline": 33.99374710648148,
+      "structure": 34.10017180266204,
+      "baselineScroll": 1024,
+      "structureScroll": 1024,
+      "productionH1": [
+        76.2,
+        192,
+        871.58,
+        189.59
+      ],
+      "structureH1": [
+        76.2,
+        192,
+        871.58,
+        182.3
+      ]
+    },
+    {
+      "width": 1440,
+      "baseline": 34.03680272633745,
+      "structure": 29.929973251028805,
+      "baselineScroll": 1440,
+      "structureScroll": 1440,
+      "productionH1": [
+        284.2,
+        192,
+        871.58,
+        189.59
+      ],
+      "structureH1": [
+        284.2,
+        192,
+        871.58,
+        182.3
+      ]
+    }
+  ],
+  "rejectionReasons": [
+    "MAE regression at 320 and 1024",
+    "390px overflow in baseline and candidate (393px)",
+    "Strict gate valid=false, eligible=false; means independently calculated from raw rows, not acceptance means"
+  ],
+  "notes": [
+    "390 and 1024 newly measured widths, not used to tune tested candidate",
+    "All 5 production HTTP 200, no recorded page errors, no 403/429",
+    "No profile enabled by default; no raw screenshots/images/fonts published",
+    "Candidate 43 tests cover original 3 widths; 390 overflow found by paired comparison"
+  ]
+}

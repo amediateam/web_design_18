@@ -1,0 +1,7 @@
+# V3.1 closing acceptance
+
+Tested source commit 4d7404ad448b846b82e2cb9b97d39181c8e79d3d; run 50001797534 completed success (43/43 Playwright, 26/26 static generation). Verified comparison artifact 17092201520 SHA-256 7fb98aed80dd8adc5eb3c13d3046bdab90c0f6ec2a65791b78a3d74a6278071c. The workflow success is not visual acceptance. All historical 77 blobs unchanged.
+
+Type and Geometry were rejected in run 50001023008. Structure improved raw MAE at 390, 768 and 1440, regressed at 320 and 1024; both baseline and candidate overflow at the new 390 width (document 393px). The strict gate returned valid=false, eligible=false. Arithmetic mean raw 5-width MAE 35.107720918902345 -> 34.012821165593344 is descriptive only, not an accepted benchmark. Historical three-width mean 34.62090469607339 remains frozen. Default baseline retained. See evidence/v31/second-trial.json for the exact rows and hero rectangles. No candidate promoted. The 390 regression was not hidden by a global overflow clamp.
+
+Verified candidate behavior: two independent local forms, measured 12 CSS timing tracks, reduced-motion suppression, Inter dependency and specified H1 sizes at historical 3 widths. These do not establish production equivalence. Original asset binaries, actual artwork, full responsive interpolation, motion curves, form/API contracts and pixel-perfect parity remain HOLD. No public deployment. Closing commit is evidence only, no runtime changes.
