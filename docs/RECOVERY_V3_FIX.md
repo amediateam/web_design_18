@@ -1,0 +1,3 @@
+# V3 tablet regression
+
+Run 49959105988, job 153990035107: 31 Playwright tests passed, 1 failed. At viewport 768px document.scrollWidth was 773px. The desktop navigation's responsive breakpoint has been raised from 767px to 900px (no overflow:hidden workaround). The original assertion is retained; acceptance requires rerun. Runtime/CSS artifact 17072609868 verified digest 695c74e9e37d6422a86c35691205e4f786fd05151f768393161ded0f55625017: 30 JS, 4 CSS, zero AST errors, 407 IDs, 2 missing IDs (4 occurrences), 3 method definition candidates, 3710 rules, 6004 declarations, 57 keyframes. Baseline 52 files unchanged.
