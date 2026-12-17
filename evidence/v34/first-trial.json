@@ -1,0 +1,82 @@
+{
+  "testedCommit": "14f7ce4a1325c71bf6489906706294f313e96e0d",
+  "run": 50016146226,
+  "artifact": 17098325846,
+  "sha256": "361ddff42f047a4660c94fade1a998bc3e059e3079cd8365070cae565c8cd3e0",
+  "browser": {
+    "passed": 54,
+    "failed": 1,
+    "reason": "expected 1/64 layout shift; observed 2/64"
+  },
+  "staticGeneration": 26,
+  "comparison": {
+    "complete": true,
+    "frames": 27,
+    "improved": 13,
+    "regressed": 14,
+    "phaseMean": 37.96979984509162,
+    "precisionMean": 37.96124463095525,
+    "oldNativeMean": 37.961225155731135,
+    "precisionGeometryMax": 0.027737480439441242,
+    "repeatExact": 16,
+    "eligible": false
+  },
+  "newEvidence": {
+    "productionLeft": "50% computed as viewport half",
+    "productionBackface": "hidden",
+    "nativeBackface": "visible",
+    "parent1200": {
+      "production": [
+        0,
+        614.5938,
+        1200,
+        491
+      ],
+      "native": [
+        16,
+        775.7969,
+        1168,
+        491
+      ]
+    },
+    "parent1280": {
+      "production": [
+        0,
+        614.5938,
+        1280,
+        491
+      ],
+      "native": [
+        16,
+        790.5781,
+        1248,
+        491
+      ]
+    },
+    "parent430": {
+      "production": [
+        67.51,
+        558.087,
+        294.98,
+        336.8259
+      ],
+      "native": [
+        78.486,
+        633.6964,
+        273.028,
+        336.8259
+      ]
+    },
+    "h1430": {
+      "productionFont": "48px",
+      "localFont": "52.89px"
+    },
+    "historicalReverseProjection": {
+      "samples": 192,
+      "edgeSamples": 384,
+      "offset": -0.015625,
+      "maxResidual": 0.00023029899792247413
+    }
+  },
+  "selection": "phase"
+}

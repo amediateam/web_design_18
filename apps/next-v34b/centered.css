@@ -1,0 +1,7 @@
+/* Separate centering and placement hypotheses; Phase, Native and rejected Precision unchanged. */
+:is(html[data-recovery-profile="centered"],html[data-recovery-profile="aligned"]) .v33-orbit .v31-phase-card{left:50%;margin-left:-94.78125px}
+@media(min-width:1024px){
+ html[data-recovery-profile="aligned"] .v31-phase-showcase{position:static;overflow:visible}
+ html[data-recovery-profile="aligned"] .v33-orbit{left:0;width:100%;top:502.59375px;height:491px}
+ html[data-recovery-profile="aligned"] .v33-orbit .v31-phase-card{backface-visibility:hidden}
+}
