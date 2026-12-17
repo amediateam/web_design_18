@@ -1,0 +1,6 @@
+{
+  "defaultProfile": "phase",
+  "status": "HOLD",
+  "candidate": "precision",
+  "reason": "Historical Phase is frozen; candidate requires geometry and all-frame visual gates."
+}

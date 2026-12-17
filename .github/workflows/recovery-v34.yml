@@ -1,0 +1,64 @@
+name: Recovery V3.4 projection quantization oracle
+on:
+  push:
+    paths:
+      - 'apps/next-v34/**'
+      - 'tools/v34/**'
+      - '.github/workflows/recovery-v34.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/v34/prepare.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50007927023
+          name: v33-metadata
+          path: ${{ runner.temp }}/v33
+      - run: node tools/v34/historical.mjs "$RUNNER_TEMP/v33/v33-report.json" "$RUNNER_TEMP/offset.json"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50001797534
+          name: v31-lock
+          path: apps/next-v34/.work
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50003862284
+          name: v32-metadata
+          path: ${{ runner.temp }}/gate
+      - working-directory: apps/next-v34/.work
+        run: npm install --save-exact --no-audit --no-fund @fontsource-variable/inter@5.2.8 && npm ci --no-audit --no-fund
+      - working-directory: apps/next-v34/.work
+        run: npm run build
+      - working-directory: apps/next-v34/.work
+        run: npx playwright install --with-deps chromium
+      - id: tests
+        working-directory: apps/next-v34/.work
+        run: npm test
+      - if: ${{ always() && steps.tests.outcome != 'skipped' }}
+        working-directory: apps/next-v34/.work
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3101 > "$RUNNER_TEMP/v33.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:3101/ >/dev/null; then break; fi; sleep 1; done
+          node tools/v34-compare.mjs "$RUNNER_TEMP/gate/v32-report.json" "$RUNNER_TEMP/v34-report.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v34-metadata
+          path: |
+            ${{ runner.temp }}/v34-report.json
+            ${{ runner.temp }}/offset.json

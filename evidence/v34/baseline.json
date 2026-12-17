@@ -1,0 +1,29 @@
+{
+  "commit": "e8ab0ff60adbb2c0115d48fccb30a97a80182e48",
+  "testedCommit": "f09157acb76e9ed60c7e35c0761e48c698570dda",
+  "artifact": 17093758335,
+  "sha256": "feb875b8b65b7021ffaf1c7b2520bca01e6e3f3be23a604da645812fb7d28513",
+  "files": 118,
+  "tests": 52,
+  "staticGeneration": 26,
+  "phaseMean": 28.058550637192344,
+  "frames": 27,
+  "pixelsPerProfile": 70516800,
+  "matrix": 192,
+  "opacity": 192,
+  "repeat": 16,
+  "staticImproved": 11,
+  "nativeMax": 0.027900705817160087,
+  "threshold": 0.01,
+  "hypothesis": -0.015625,
+  "holdouts": [
+    430,
+    1200
+  ],
+  "phases": [
+    0.073,
+    0.283,
+    0.547,
+    0.887
+  ]
+}

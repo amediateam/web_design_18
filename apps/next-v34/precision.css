@@ -1,0 +1,2 @@
+/* V3.4 isolated hypothesis: compensate observed -1/64px layout translation, not orbit math. */
+html[data-recovery-profile="precision"] .v33-orbit .v31-phase-card{left:calc(50% - 94.78125px + .015625px)}

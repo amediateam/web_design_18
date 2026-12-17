@@ -1,0 +1,5 @@
+# V3.4 — projection quantization laboratory
+
+Frozen V3.3 commit e8ab0ff60adbb2c0115d48fccb30a97a80182e48. Historical artifact verified. A reverse-projection analysis on all 192 samples estimates pre-projection horizontal offset -1/64 CSS px. This is an observed model, not proof of original CSS or compositor cause. A single isolated candidate adds 1/64 px to native card left. No orbit, perspective, opacity, timing changes. Phase remains selected.
+
+V3.4 generated workspace preserves all 118 historical blobs. Fresh comparisons use Phase, old Native, precision, and a shared production screenshot. 11 static configurations (including 430/1200 new responsive widths); 16 active frames at unseen phases .073/.283/.547/.887 on DPR1/2/3. Capture computed ancestor geometry/origins/overflow/contain/will-change and H1 font size for further diagnosis. Geometry tolerance .01 unchanged; no promotion on any regression. No exact artwork, API or compositor cause claimed. Production restricted to same-origin public GET assets, halts on 403/429, no screenshots/source bytes published. Historical original 7-width MAE remains separate.
