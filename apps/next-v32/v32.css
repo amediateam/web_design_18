@@ -1,0 +1,15 @@
+/* Candidates only. No global clipping of the document. */
+:is(html[data-recovery-profile="repair"],html[data-recovery-profile="phase"]) .format-grid .mock-art{width:100%;min-width:0}
+:is(html[data-recovery-profile="repair"],html[data-recovery-profile="phase"]) .format-grid .panel{min-width:0;overflow-wrap:anywhere}
+@media(max-width:520px){
+ :is(html[data-recovery-profile="repair"],html[data-recovery-profile="phase"]) .creative>span{overflow-wrap:anywhere}
+ html[data-recovery-profile="phase"] .hero h1{font-size:12.3vw;line-height:1.1667;max-width:none;letter-spacing:-.05em}
+ html[data-recovery-profile="phase"] .notice{min-height:40px;display:flex;align-items:center;justify-content:center}
+}
+html[data-recovery-profile="phase"] .v31-phase-showcase{height:650px;margin-top:clamp(100px,14vw,200px)}
+html[data-recovery-profile="phase"] .v31-phase-card{top:calc(50% - var(--card-h)/2);transform-origin:50% 50%;animation-name:v32-desktop;animation-timing-function:linear}
+@media(max-width:520px){
+ html[data-recovery-profile="phase"] .v31-phase-showcase{height:450px;margin-top:100px}
+ html[data-recovery-profile="phase"] .v31-phase-card{animation-name:v32-mobile}
+}
+@media(prefers-reduced-motion:reduce){html[data-recovery-profile="phase"] .v31-phase-card{left:calc(50% - var(--card-w)/2);animation:none!important}}
