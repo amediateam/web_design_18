@@ -60,6 +60,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
+      - run: cmp config/routes.json ../../src/config/routes.json
       - run: npm ls next react react-dom --depth=0
       - run: npm run build
       - run: npx playwright install --with-deps chromium
