@@ -1,0 +1,215 @@
+{
+  "status": "PASS_GEOMETRY_HOLD_RENDERER_RETAIN_PHASE",
+  "testedCommit": "5654bef20a059aa0e993eeb7ad8f3a43a75815af",
+  "run": 50017207687,
+  "job": 154181255241,
+  "artifact": {
+    "id": 17098351697,
+    "sha256": "50c6f63fa2e1c5154b225abdaea8f0aba6d007982b21da2d99742c3a5423aa7c"
+  },
+  "previousTrial": {
+    "run": 50016146226,
+    "artifact": 17098325846,
+    "sha256": "361ddff42f047a4660c94fade1a998bc3e059e3079cd8365070cae565c8cd3e0",
+    "browserPassed": 54,
+    "browserFailed": 1,
+    "frames": 27,
+    "pixelsPerProfile": 82774800,
+    "precisionStaticImproved": 11,
+    "precisionTemporalImproved": 2,
+    "precisionTemporalRegressed": 14,
+    "geometryMax": 0.027737480439441242
+  },
+  "browserTests": 58,
+  "staticGeneration": 26,
+  "historical": {
+    "files": 118,
+    "tests": 52,
+    "frames": 27,
+    "pixelsPerProfile": 70516800,
+    "acceptedMeanMAE": 28.058550637192344
+  },
+  "fresh": {
+    "frames": 27,
+    "pixelsPerProfile": 85993200,
+    "phaseMean": 38.02562956120687,
+    "centeredMean": 38.02503500296731,
+    "alignedMean": 38.14032489720111,
+    "static": {
+      "frames": 11,
+      "phaseMean": 27.666449997774464,
+      "centeredMean": 27.462918934208172,
+      "alignedMean": 28.95513168769733,
+      "centeredImproved": 10,
+      "centeredRegressed": 1,
+      "alignedImproved": 5,
+      "alignedRegressed": 6
+    },
+    "temporal": {
+      "frames": 16,
+      "phaseMean": 45.14756551106666,
+      "centeredMean": 45.28648980023921,
+      "alignedMean": 44.45514522873496,
+      "centeredImproved": 0,
+      "centeredRegressed": 16,
+      "alignedImproved": 12,
+      "alignedRegressed": 4,
+      "rows": [
+        {
+          "width": 448,
+          "dpr": 1,
+          "phase": 53.09670841600529,
+          "centered": 53.12850219080688,
+          "aligned": 53.12850219080688
+        },
+        {
+          "width": 1366,
+          "dpr": 1,
+          "phase": 42.702743004717746,
+          "centered": 42.883991852394125,
+          "aligned": 41.59655028198037
+        },
+        {
+          "width": 1366,
+          "dpr": 2,
+          "phase": 42.802044628816226,
+          "centered": 42.9762509489724,
+          "aligned": 41.71137804349005
+        },
+        {
+          "width": 1280,
+          "dpr": 3,
+          "phase": 41.988765994727366,
+          "centered": 42.15721420878344,
+          "aligned": 41.384150398662555
+        }
+      ]
+    },
+    "holdouts": [
+      448,
+      1366
+    ],
+    "phases": [
+      0.091,
+      0.327,
+      0.659,
+      0.913
+    ],
+    "alignedRepeatExact": 16,
+    "centeredRepeatNotMeasured": true
+  },
+  "geometry": {
+    "threshold": 0.01,
+    "centeredMax": 0.00011366908499610417,
+    "alignedMax": 0.00011366908499610417,
+    "trackSamplesPerCandidate": 192,
+    "matchingMatrixPerCandidate": 192,
+    "matchingOpacityPerCandidate": 192,
+    "relativeProductionMax": {
+      "x": 0.00010000000008858478,
+      "y": 0.00010000000000331966,
+      "w": 0,
+      "h": 0.00010000000003174137
+    },
+    "oldNativeMax": 0.027900705817160087,
+    "productionDesktopAbsolute": [
+      0,
+      614.5938,
+      "viewport width",
+      491
+    ],
+    "alignedDesktopAbsoluteMatches": 3,
+    "measuredDesktopConfigurations": [
+      {
+        "width": 1366,
+        "dpr": 1
+      },
+      {
+        "width": 1366,
+        "dpr": 2
+      },
+      {
+        "width": 1280,
+        "dpr": 3
+      }
+    ],
+    "mobile448": {
+      "production": [
+        70.336,
+        558.087,
+        307.328,
+        336.8259
+      ],
+      "aligned": [
+        81.312,
+        641.4308,
+        285.376,
+        336.8259
+      ]
+    },
+    "centeringRule": "left:50%; margin-left:-94.78125px",
+    "notes": "Independent margin centering passes unprojected and projection tests; exact original source declaration is not recovered."
+  },
+  "inline": {
+    "historicalFitCalibrationWidths": [
+      320,
+      768,
+      1440
+    ],
+    "newValidation": [
+      {
+        "width": 430,
+        "fontSize": 48,
+        "maxSizeError": 0.00861152
+      },
+      {
+        "width": 1200,
+        "fontSize": 90,
+        "maxSizeError": 0.00435286
+      },
+      {
+        "width": 448,
+        "fontSize": 48,
+        "maxSizeError": 0.00861152
+      },
+      {
+        "width": 1366,
+        "fontSize": 90,
+        "maxSizeError": 0.00435286
+      }
+    ],
+    "mobileCapCandidate": "min(12.3vw, 48px)",
+    "activeStackParity": "HOLD"
+  },
+  "syntheticCompositing": {
+    "environment": "local Chromium 144.0.7559.96 Debian",
+    "scope": "synthetic CSS cards, not production",
+    "dprs": [
+      1,
+      2,
+      3
+    ],
+    "fractions": [
+      0.091,
+      0.327,
+      0.659,
+      0.913
+    ],
+    "pairedFrames": 12,
+    "byteExact": 12,
+    "changedPixels": 0,
+    "oneObservedLayerCountDifference": "16 visible vs 17 hidden at DPR1 phase .091; asynchronous layer event, not causal proof",
+    "opacitySupport": "nonzero opacity only between .15 and .85, corresponding to absolute rotation below 80.5 degrees"
+  },
+  "noOverflow": true,
+  "noPageErrors": true,
+  "stoppedOnRestriction": false,
+  "selection": "phase",
+  "limitations": [
+    "Geometry PASS is limited to relative sampled projection, not complete visual parity.",
+    "Aligned combines placement and backface; desktop temporal improvement does not isolate the production cause.",
+    "Static and mobile visual regressions prevent promotion. Artwork still placeholder.",
+    "Negative control in new generated suite asserts observed rejected 2/64 behavior; original failed test source and CI preserved.",
+    "No original binary assets or production screenshots published."
+  ]
+}
