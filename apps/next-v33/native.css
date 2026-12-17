@@ -1,0 +1,14 @@
+/* V3.3 native projection candidate. Phase uses display:contents and is not modified. */
+.v33-orbit{display:contents}
+html[data-recovery-profile="native"] .v33-orbit{display:block;position:absolute;width:100%;height:491px;left:0;top:calc(50% - 245.5px);perspective:2050px;perspective-origin:50% 50%;transform-style:preserve-3d;transform-origin:50% 50%}
+html[data-recovery-profile="native"] .v33-orbit .v31-phase-card{width:189.5625px;height:337px;left:calc(50% - 94.78125px);top:calc(50% - 168.5px);animation-name:v33-orbit;animation-timing-function:linear;transform-origin:50% 50%;backface-visibility:visible}
+@media(max-width:520px){html[data-recovery-profile="native"] .v33-orbit{transform:scale(.686)}}
+@keyframes v33-orbit{
+ 0%{transform:translateZ(620px) rotateY(115deg) translateZ(-620px);opacity:0}
+ 15%{transform:translateZ(620px) rotateY(80.5deg) translateZ(-620px);opacity:0}
+ 19%{transform:translateZ(620px) rotateY(71.3deg) translateZ(-620px);opacity:.9}
+ 50%{transform:translateZ(620px) rotateY(0deg) translateZ(-620px);opacity:1}
+ 81%{transform:translateZ(620px) rotateY(-71.3deg) translateZ(-620px);opacity:.9}
+ 85%{transform:translateZ(620px) rotateY(-80.5deg) translateZ(-620px);opacity:0}
+ 100%{transform:translateZ(620px) rotateY(-115deg) translateZ(-620px);opacity:0}
+}

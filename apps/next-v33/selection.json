@@ -1,0 +1,5 @@
+{
+  "defaultProfile": "phase",
+  "status": "HOLD_NATIVE",
+  "reason": "Native 3D not promoted before all paired visual and temporal gates."
+}
